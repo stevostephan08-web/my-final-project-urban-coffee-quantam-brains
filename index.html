@@ -1,0 +1,1237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Love Investment | Premium Coffee</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --brown:#3B1608;
+ --gold:#D99A24;
+ --cream:#FFF4DF;
+ --green:#278A19;
+ --white:#ffffff;
+ --muted:#8b796c;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ scroll-behavior:smooth;
+}
+
+body {
+ font-family:'DM Sans',sans-serif;
+ background:var(--cream);
+ color:var(--brown);
+ overflow-x:hidden;
+}
+
+button,a {
+ font:inherit;
+}
+
+button {
+ cursor:pointer;
+}
+
+img {
+ width:100%;
+ display:block;
+}
+
+/* LOADER */
+
+.loader {
+ position:fixed;
+ inset:0;
+ background:var(--brown);
+ z-index:9999;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--gold);
+ font-family:'Playfair Display',serif;
+ font-size:25px;
+ animation:loaderOut 1.2s forwards;
+ animation-delay:1s;
+}
+
+@keyframes loaderOut {
+ to {opacity:0;visibility:hidden;}
+}
+
+/* HEADER */
+
+header {
+ height:85px;
+ background:rgba(59,22,8,.97);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 7%;
+ position:sticky;
+ top:0;
+ z-index:100;
+ backdrop-filter:blur(15px);
+ box-shadow:0 5px 25px #3b16081c;
+}
+
+.brand {
+ display:flex;
+ align-items:center;
+ gap:12px;
+ text-decoration:none;
+}
+
+.logo {
+ width:59px;
+ height:59px;
+ background:var(--cream);
+ border:3px solid var(--gold);
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ color:var(--brown);
+ font-weight:800;
+ font-size:9px;
+ text-align:center;
+ cursor:pointer;
+ transition:.4s;
+}
+
+.logo:hover {
+ transform:rotate(-12deg) scale(1.08);
+}
+
+.brand-name {
+ color:var(--gold);
+ font-weight:800;
+ letter-spacing:1px;
+ font-size:16px;
+}
+
+.menu-btn {
+ background:var(--gold);
+ border:none;
+ border-radius:10px;
+ padding:12px 16px;
+ font-size:22px;
+ color:var(--brown);
+ transition:.3s;
+}
+
+.menu-btn:hover {
+ transform:scale(1.1);
+}
+
+/* DRAWER */
+
+.overlay {
+ position:fixed;
+ inset:0;
+ background:#0009;
+ z-index:199;
+ opacity:0;
+ visibility:hidden;
+ transition:.3s;
+}
+
+.overlay.active {
+ opacity:1;
+ visibility:visible;
+}
+
+.drawer {
+ position:fixed;
+ top:0;
+ right:-330px;
+ width:310px;
+ max-width:85%;
+ height:100vh;
+ background:var(--brown);
+ z-index:200;
+ padding:35px 25px;
+ transition:.45s cubic-bezier(.7,0,.2,1);
+}
+
+.drawer.active {
+ right:0;
+}
+
+.drawer .logo {
+ margin-bottom:20px;
+}
+
+.drawer h2 {
+ color:var(--gold);
+ font-family:'Playfair Display',serif;
+ margin-bottom:25px;
+}
+
+.drawer button {
+ display:block;
+ width:100%;
+ padding:17px;
+ border:none;
+ border-bottom:1px solid #ffffff20;
+ background:transparent;
+ color:var(--cream);
+ text-align:left;
+ font-size:16px;
+ transition:.3s;
+}
+
+.drawer button:hover {
+ background:#ffffff12;
+ color:var(--gold);
+ padding-left:27px;
+}
+
+.drawer .close {
+ background:var(--gold);
+ color:var(--brown);
+ text-align:center;
+ border-radius:8px;
+ margin-top:25px;
+}
+
+/* PAGES */
+
+.page {
+ display:none;
+ min-height:75vh;
+}
+
+.page.active {
+ display:block;
+ animation:pageIn .7s ease;
+}
+
+@keyframes pageIn {
+ from {opacity:0;transform:translateY(20px);}
+ to {opacity:1;transform:translateY(0);}
+}
+
+/* HERO */
+
+.hero {
+ min-height:620px;
+ display:flex;
+ align-items:center;
+ padding:80px 9%;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,#1b0900ed 0%,#3b1608b8 48%,#3b160826 100%),
+ url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=85');
+ background-size:cover;
+ background-position:center;
+ color:white;
+}
+
+.hero-content {
+ max-width:680px;
+ animation:heroIn 1s ease;
+}
+
+@keyframes heroIn {
+ from {opacity:0;transform:translateY(35px);}
+ to {opacity:1;transform:translateY(0);}
+}
+
+.hero-label {
+ color:var(--gold);
+ text-transform:uppercase;
+ letter-spacing:4px;
+ font-size:12px;
+ font-weight:800;
+ margin-bottom:20px;
+}
+
+.hero h1 {
+ font-family:'Playfair Display',serif;
+ font-size:clamp(42px,7vw,78px);
+ line-height:1.08;
+ margin-bottom:25px;
+}
+
+.hero h1 span {
+ color:var(--gold);
+}
+
+.hero p {
+ color:#eee0d1;
+ line-height:1.9;
+ font-size:17px;
+ max-width:520px;
+ margin-bottom:32px;
+}
+
+.gold-btn {
+ background:var(--gold);
+ color:var(--brown);
+ border:none;
+ padding:16px 27px;
+ border-radius:5px;
+ font-weight:800;
+ transition:.3s;
+ display:inline-block;
+ text-decoration:none;
+}
+
+.gold-btn:hover {
+ background:var(--cream);
+ transform:translateY(-5px);
+ box-shadow:0 10px 25px #0004;
+}
+
+.outline-btn {
+ border:1px solid var(--gold);
+ color:var(--gold);
+ background:transparent;
+ padding:15px 25px;
+ border-radius:5px;
+ margin-left:10px;
+ text-decoration:none;
+ display:inline-block;
+ transition:.3s;
+}
+
+.outline-btn:hover {
+ background:var(--gold);
+ color:var(--brown);
+}
+
+/* GENERAL SECTION */
+
+.section {
+ padding:85px 8%;
+}
+
+.section-heading {
+ text-align:center;
+ margin-bottom:45px;
+}
+
+.section-heading small {
+ color:var(--green);
+ font-weight:800;
+ letter-spacing:3px;
+ text-transform:uppercase;
+}
+
+.section-heading h2 {
+ font-family:'Playfair Display',serif;
+ font-size:clamp(30px,5vw,45px);
+ margin:12px 0;
+}
+
+.section-heading p {
+ color:var(--muted);
+ line-height:1.8;
+}
+
+/* COFFEE COLLECTION */
+
+.products {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:25px;
+}
+
+.product {
+ background:white;
+ border-radius:14px;
+ overflow:hidden;
+ box-shadow:0 8px 30px #3b160812;
+ transition:.4s;
+ opacity:0;
+ transform:translateY(35px);
+}
+
+.product.visible {
+ opacity:1;
+ transform:translateY(0);
+}
+
+.product:hover {
+ transform:translateY(-10px);
+ box-shadow:0 20px 40px #3b160825;
+}
+
+.product-image {
+ height:230px;
+ position:relative;
+ overflow:hidden;
+}
+
+.product-image img {
+ height:100%;
+ object-fit:cover;
+ transition:.7s;
+}
+
+.product:hover .product-image img {
+ transform:scale(1.1);
+}
+
+/* BRANDED CUP MOCKUP */
+
+.cup {
+ position:absolute;
+ bottom:12px;
+ right:15px;
+ width:76px;
+ height:100px;
+ background:var(--cup-color,var(--cream));
+ border-radius:5px 5px 18px 18px;
+ clip-path:polygon(5% 0,95% 0,85% 100%,15% 100%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ box-shadow:0 5px 15px #0005;
+ animation:cupFloat 3s ease-in-out infinite;
+}
+
+.cup::before {
+ content:"";
+ position:absolute;
+ top:0;
+ width:100%;
+ height:9px;
+ background:var(--gold);
+ border-radius:50%;
+}
+
+.cup-logo {
+ font-size:7px;
+ font-weight:900;
+ color:var(--brown);
+ text-align:center;
+ line-height:1.4;
+}
+
+.cup-logo span {
+ display:block;
+ color:#a36b16;
+ font-size:6px;
+}
+
+@keyframes cupFloat {
+ 0%,100% {transform:translateY(0);}
+ 50% {transform:translateY(-7px);}
+}
+
+.product-info {
+ padding:22px;
+}
+
+.product-info small {
+ color:var(--green);
+ font-weight:800;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+
+.product-info h3 {
+ font-family:'Playfair Display',serif;
+ font-size:24px;
+ margin:10px 0;
+}
+
+.product-info p {
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+ margin-bottom:20px;
+}
+
+.buy-btn {
+ background:var(--brown);
+ color:var(--gold);
+ border:none;
+ padding:13px 20px;
+ border-radius:5px;
+ width:100%;
+ font-weight:800;
+ transition:.3s;
+}
+
+.buy-btn:hover {
+ background:var(--gold);
+ color:var(--brown);
+}
+
+/* PROMO SECTION */
+
+.promo {
+ margin:30px 8% 80px;
+ padding:65px 30px;
+ text-align:center;
+ border-radius:15px;
+ background:
+ linear-gradient(#3b1608df,#3b1608df),
+ url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=85') center/cover;
+ color:white;
+}
+
+.promo h2 {
+ font-family:'Playfair Display',serif;
+ color:var(--gold);
+ font-size:40px;
+ margin-bottom:15px;
+}
+
+.promo p {
+ line-height:1.8;
+ margin-bottom:25px;
+}
+
+/* ABOUT */
+
+.about-hero {
+ background:var(--brown);
+ color:var(--cream);
+ padding:80px 9%;
+ text-align:center;
+}
+
+.about-hero h1 {
+ font-family:'Playfair Display',serif;
+ color:var(--gold);
+ font-size:48px;
+ margin-bottom:20px;
+}
+
+.about-hero p {
+ max-width:700px;
+ margin:auto;
+ line-height:2;
+}
+
+.about-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:40px;
+ align-items:center;
+}
+
+.about-grid img {
+ height:400px;
+ object-fit:cover;
+ border-radius:15px;
+}
+
+.about-text h2 {
+ font-family:'Playfair Display',serif;
+ font-size:35px;
+ margin-bottom:20px;
+}
+
+.about-text p {
+ color:var(--muted);
+ line-height:2;
+ margin-bottom:15px;
+}
+
+/* CONTACT */
+
+.contact-area {
+ padding:80px 8%;
+}
+
+.contact-card {
+ background:white;
+ max-width:650px;
+ padding:40px;
+ margin:auto;
+ border-radius:15px;
+ box-shadow:0 15px 40px #3b16081c;
+}
+
+.contact-card h2 {
+ font-family:'Playfair Display',serif;
+ font-size:35px;
+ margin-bottom:20px;
+}
+
+.contact-line {
+ padding:18px 0;
+ border-bottom:1px solid #eee;
+ line-height:1.8;
+}
+
+.contact-line strong {
+ display:block;
+ color:var(--brown);
+}
+
+.contact-line a {
+ color:var(--green);
+ text-decoration:none;
+ font-weight:700;
+}
+
+/* FOOTER */
+
+footer {
+ background:var(--brown);
+ color:var(--cream);
+ padding:55px 8% 25px;
+ text-align:center;
+}
+
+.footer-logo {
+ margin:auto auto 18px;
+}
+
+footer h3 {
+ color:var(--gold);
+ font-family:'Playfair Display',serif;
+ font-size:25px;
+ margin-bottom:15px;
+}
+
+footer p {
+ line-height:2;
+ color:#d9c8b7;
+}
+
+.footer-links {
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:25px;
+ margin:25px 0;
+}
+
+.footer-links button {
+ background:none;
+ border:none;
+ color:var(--gold);
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+ position:fixed;
+ right:25px;
+ bottom:95px;
+ width:57px;
+ height:57px;
+ border-radius:50%;
+ background:var(--green);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:27px;
+ text-decoration:none;
+ z-index:90;
+ box-shadow:0 5px 20px #0003;
+ animation:pulse 2s infinite;
+}
+
+@keyframes pulse {
+ 0% {box-shadow:0 0 0 0 #278a1966;}
+ 70% {box-shadow:0 0 0 14px #278a1900;}
+ 100% {box-shadow:0 0 0 0 #278a1900;}
+}
+
+/* BACK TO TOP */
+
+.top-btn {
+ position:fixed;
+ right:28px;
+ bottom:25px;
+ width:50px;
+ height:50px;
+ background:var(--gold);
+ color:var(--brown);
+ border:none;
+ border-radius:50%;
+ font-size:25px;
+ font-weight:bold;
+ z-index:90;
+ opacity:0;
+ visibility:hidden;
+ transform:translateY(20px);
+ transition:.3s;
+ box-shadow:0 5px 15px #0003;
+}
+
+.top-btn.show {
+ opacity:1;
+ visibility:visible;
+ transform:translateY(0);
+}
+
+.top-btn:hover {
+ background:var(--brown);
+ color:var(--gold);
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+ opacity:0;
+ transform:translateY(35px);
+ transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+ header {padding:0 5%;height:75px;}
+ .brand-name {font-size:12px;}
+ .logo {width:52px;height:52px;font-size:8px;}
+ .hero {min-height:570px;padding:65px 7%;}
+ .hero p {font-size:15px;}
+ .outline-btn {margin:12px 0 0;}
+ .section {padding:65px 5%;}
+ .products {grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;}
+ .product-image {height:175px;}
+ .product-info {padding:15px;}
+ .product-info h3 {font-size:20px;}
+ .cup {width:62px;height:83px;}
+ .about-grid {grid-template-columns:1fr;}
+ .about-grid img {height:280px;}
+ .about-hero h1 {font-size:37px;}
+ .promo {margin:15px 5% 55px;}
+ .promo h2 {font-size:31px;}
+ .contact-card {padding:25px;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  animation-duration:.01ms !important;
+  animation-iteration-count:1 !important;
+  scroll-behavior:auto !important;
+  transition-duration:.01ms !important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader">URBAN LOVE INVESTMENT</div>
+
+<!-- HEADER -->
+
+<header>
+
+ <div class="brand" onclick="showPage('home')">
+  <div class="logo">
+   URBAN<br>LOVE<br>INVESTMENT
+  </div>
+  <div class="brand-name">URBAN LOVE<br>INVESTMENT</div>
+ </div>
+
+ <button class="menu-btn" onclick="openDrawer()">☰</button>
+
+</header>
+
+<!-- DRAWER -->
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<nav class="drawer" id="drawer">
+
+ <div class="logo" onclick="showPage('home')">
+  URBAN<br>LOVE<br>INVESTMENT
+ </div>
+
+ <h2>Explore Our Brand</h2>
+
+ <button onclick="showPage('home')">⌂ &nbsp; Home</button>
+ <button onclick="showPage('about')">✦ &nbsp; About Us</button>
+ <button onclick="showPage('contact')">☎ &nbsp; Contact Us</button>
+
+ <button class="close" onclick="closeDrawer()">Close Menu ✕</button>
+
+</nav>
+
+<!-- HOME PAGE -->
+
+<section class="page active" id="home">
+
+ <div class="hero">
+
+  <div class="hero-content">
+
+   <div class="hero-label">A premium coffee experience</div>
+
+   <h1>Every Cup Has A <span>Story.</span></h1>
+
+   <p>
+    Discover the beautiful world of coffee with
+    Urban Love Investment. Explore rich flavours,
+    wonderful aromas and exceptional coffee moments.
+   </p>
+
+   <a href="#coffeeCollection" class="gold-btn"
+      onclick="scrollToCollection(event)">
+    Explore Our Coffee →
+   </a>
+
+   <a href="https://wa.me/254723656295"
+      class="outline-btn" target="_blank">
+    Contact Us
+   </a>
+
+  </div>
+
+ </div>
+
+ <!-- COFFEE COLLECTION -->
+
+ <section class="section" id="coffeeCollection">
+
+  <div class="section-heading reveal">
+
+   <small>Our Signature Collection</small>
+
+   <h2>Discover Your Perfect Cup</h2>
+
+   <p>Different flavours. Different experiences. One beautiful brand.</p>
+
+  </div>
+
+  <div class="products">
+
+   <!-- ESPRESSO -->
+
+   <article class="product reveal">
+
+    <div class="product-image">
+     <img loading="lazy"
+      src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=85"
+      alt="Fresh espresso coffee">
+
+     <div class="cup" style="--cup-color:#FFF4DF">
+      <div class="cup-logo">URBAN<br>LOVE<span>INVESTMENT</span></div>
+     </div>
+    </div>
+
+    <div class="product-info">
+     <small>01 / Strong & Rich</small>
+     <h3>Espresso</h3>
+     <p>A concentrated coffee with a bold aroma and rich flavour.</p>
+
+     <button class="buy-btn" onclick="orderCoffee('Espresso')">
+      Order This Coffee →
+     </button>
+    </div>
+
+   </article>
+
+   <!-- CAPPUCCINO -->
+
+   <article class="product reveal">
+
+    <div class="product-image">
+     <img loading="lazy"
+      src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=85"
+      alt="Cappuccino coffee">
+
+     <div class="cup" style="--cup-color:#D99A24">
+      <div class="cup-logo">URBAN<br>LOVE<span>INVESTMENT</span></div>
+     </div>
+    </div>
+
+    <div class="product-info">
+     <small>02 / Smooth & Creamy</small>
+     <h3>Cappuccino</h3>
+     <p>A delightful blend of espresso, steamed milk and foam.</p>
+
+     <button class="buy-btn" onclick="orderCoffee('Cappuccino')">
+      Order This Coffee →
+     </button>
+    </div>
+
+   </article>
+
+   <!-- LATTE -->
+
+   <article class="product reveal">
+
+    <div class="product-image">
+     <img loading="lazy"
+      src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85"
+      alt="Coffee latte">
+
+     <div class="cup" style="--cup-color:#278A19">
+      <div class="cup-logo">URBAN<br>LOVE<span>INVESTMENT</span></div>
+     </div>
+    </div>
+
+    <div class="product-info">
+     <small>03 / Soft & Elegant</small>
+     <h3>Caffè Latte</h3>
+     <p>A smooth espresso blended with steamed milk and delicate foam.</p>
+
+     <button class="buy-btn" onclick="orderCoffee('Caffe Latte')">
+      Order This Coffee →
+     </button>
+    </div>
+
+   </article>
+
+   <!-- AMERICANO -->
+
+   <article class="product reveal">
+
+    <div class="product-image">
+     <img loading="lazy"
+      src="https://images.unsplash.com/photo-1494314671902-399b18174975?auto=format&fit=crop&w=800&q=85"
+      alt="Americano coffee">
+
+     <div class="cup" style="--cup-color:#3B1608">
+      <div class="cup-logo" style="color:#FFF4DF">
+       URBAN<br>LOVE<span>INVESTMENT</span>
+      </div>
+     </div>
+    </div>
+
+    <div class="product-info">
+     <small>04 / Classic & Bold</small>
+     <h3>Americano</h3>
+     <p>A classic espresso-based coffee with hot water.</p>
+
+     <button class="buy-btn" onclick="orderCoffee('Americano')">
+      Order This Coffee →
+     </button>
+    </div>
+
+   </article>
+
+   <!-- MOCHA -->
+
+   <article class="product reveal">
+
+    <div class="product-image">
+     <img loading="lazy"
+      src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=85"
+      alt="Mocha coffee">
+
+     <div class="cup" style="--cup-color:#FFF4DF">
+      <div class="cup-logo">URBAN<br>LOVE<span>INVESTMENT</span></div>
+     </div>
+    </div>
+
+    <div class="product-info">
+     <small>05 / Chocolate & Coffee</small>
+     <h3>Mocha</h3>
+     <p>A delicious combination of coffee, chocolate and milk.</p>
+
+     <button class="buy-btn" onclick="orderCoffee('Mocha')">
+      Order This Coffee →
+     </button>
+    </div>
+
+   </article>
+
+  </div>
+
+ </section>
+
+ <div class="promo reveal">
+
+  <h2>Love Every Sip.</h2>
+
+  <p>
+   Make every coffee moment special with
+   Urban Love Investment.
+  </p>
+
+  <a href="https://wa.me/254723656295"
+     class="gold-btn" target="_blank">
+   Get In Touch
+  </a>
+
+ </div>
+
+</section>
+
+<!-- ABOUT PAGE -->
+
+<section class="page" id="about">
+
+ <div class="about-hero">
+
+  <h1>Our Story</h1>
+
+  <p>
+   Welcome to Urban Love Investment, where coffee,
+   creativity and quality come together.
+   We believe every cup deserves a special experience.
+  </p>
+
+ </div>
+
+ <section class="section">
+
+  <div class="about-grid">
+
+   <img loading="lazy"
+    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85"
+    alt="Coffee preparation">
+
+   <div class="about-text reveal">
+
+    <h2>About Urban Love Investment</h2>
+
+    <p>
+     Urban Love Investment is a coffee brand built around
+     a passion for coffee and customer satisfaction.
+    </p>
+
+    <p>
+     Our goal is to offer memorable coffee experiences
+     through quality, creativity and excellent service.
+    </p>
+
+    <p>
+     Our brand combines the warmth of coffee brown,
+     the elegance of golden gold, cream white and
+     coffee leaf green.
+    </p>
+
+    <a href="https://wa.me/254723656295"
+       class="gold-btn" target="_blank">
+     Talk To Us
+    </a>
+
+   </div>
+
+  </div>
+
+ </section>
+
+</section>
+
+<!-- CONTACT PAGE -->
+
+<section class="page" id="contact">
+
+ <div class="about-hero">
+
+  <h1>Contact Us</h1>
+
+  <p>We would love to hear from you.</p>
+
+ </div>
+
+ <section class="contact-area">
+
+  <div class="contact-card reveal">
+
+   <h2>Get In Touch</h2>
+
+   <div class="contact-line">
+    <strong>Business Name</strong>
+    Urban Love Investment
+   </div>
+
+   <div class="contact-line">
+    <strong>Location</strong>
+    Kiambu, Kenya
+   </div>
+
+   <div class="contact-line">
+    <strong>WhatsApp</strong>
+    <a href="https://wa.me/254723656295" target="_blank">
+     +254 723 656 295
+    </a>
+   </div>
+
+   <div class="contact-line">
+    <strong>Telephone</strong>
+    <a href="tel:+254762382739">
+     +254 762 382 739
+    </a>
+   </div>
+
+   <br>
+
+   <a href="https://wa.me/254723656295"
+      target="_blank" class="gold-btn">
+    Message Us On WhatsApp
+   </a>
+
+  </div>
+
+ </section>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+ <div class="logo footer-logo" onclick="showPage('home')">
+  URBAN<br>LOVE<br>INVESTMENT
+ </div>
+
+ <h3>URBAN LOVE INVESTMENT</h3>
+
+ <p>Quality Coffee. Exceptional Experience.</p>
+
+ <div class="footer-links">
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('about')">About Us</button>
+  <button onclick="showPage('contact')">Contact</button>
+ </div>
+
+ <p>© 2026 Urban Love Investment. All rights reserved.</p>
+
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+
+<a class="whatsapp"
+ href="https://wa.me/254723656295"
+ target="_blank" aria-label="Chat on WhatsApp">
+ ☎
+</a>
+
+<!-- BACK TO TOP BUTTON -->
+
+<button class="top-btn" id="topBtn"
+ onclick="backToTop()" aria-label="Back to top">
+ ↑
+</button>
+
+<script>
+
+/* DRAWER */
+
+function openDrawer() {
+ document.getElementById('drawer').classList.add('active');
+ document.getElementById('overlay').classList.add('active');
+}
+
+function closeDrawer() {
+ document.getElementById('drawer').classList.remove('active');
+ document.getElementById('overlay').classList.remove('active');
+}
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId) {
+
+ document.querySelectorAll('.page').forEach(page => {
+  page.classList.remove('active');
+ });
+
+ document.getElementById(pageId).classList.add('active');
+
+ closeDrawer();
+
+ window.scrollTo({
+  top:0,
+  behavior:'smooth'
+ });
+
+ observeAnimations();
+}
+
+/* SCROLL TO COFFEE COLLECTION */
+
+function scrollToCollection(event) {
+ event.preventDefault();
+
+ document.getElementById('coffeeCollection').scrollIntoView({
+  behavior:'smooth'
+ });
+}
+
+/* BACK TO TOP */
+
+const topBtn = document.getElementById('topBtn');
+
+window.addEventListener('scroll', () => {
+
+ if(window.scrollY > 350) {
+  topBtn.classList.add('show');
+ } else {
+  topBtn.classList.remove('show');
+ }
+
+});
+
+function backToTop() {
+ window.scrollTo({
+  top:0,
+  behavior:'smooth'
+ });
+}
+
+/* REVEAL ANIMATIONS */
+
+let observer;
+
+function observeAnimations() {
+
+ if(observer) observer.disconnect();
+
+ observer = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+
+   if(entry.isIntersecting) {
+
+    entry.target.classList.add('visible');
+
+    observer.unobserve(entry.target);
+
+   }
+
+  });
+
+ }, {
+  threshold:0.12
+ });
+
+ document.querySelectorAll('.reveal:not(.visible), .product:not(.visible)')
+ .forEach(element => observer.observe(element));
+
+}
+
+observeAnimations();
+
+/* WHATSAPP ORDER */
+
+function orderCoffee(coffeeName) {
+
+ const message = "Hello Urban Love Investment! I am interested in ordering " + coffeeName + ". Please provide more information.";
+
+ const whatsappURL =
+ "https://wa.me/254723656295?text=" +
+ encodeURIComponent(message);
+
+ window.open(whatsappURL, '_blank');
+
+}
+
+</script>
+
+</body>
+</html>
